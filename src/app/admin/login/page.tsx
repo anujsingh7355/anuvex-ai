@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Lock, Mail, ShieldAlert } from "lucide-react";
+import { SetupBanner } from "@/components/ui/SetupBanner";
 import { useApp } from "@/components/providers/AppProviders";
 
 export default function AdminLoginPage() {
@@ -13,6 +14,18 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dbReady, setDbReady] = useState<boolean>(true);
+
+  useEffect(() => {
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((data: { database?: { configured?: boolean } }) => {
+        if (data.database && data.database.configured === false) {
+          setDbReady(false);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -63,6 +76,14 @@ export default function AdminLoginPage() {
             provisioned from server environment variables (ADMIN_EMAIL / ADMIN_PASSWORD).
           </p>
         </div>
+
+        {!dbReady && (
+          <SetupBanner
+            title="Database Setup Required"
+            message="Configure MONGODB_URI, ADMIN_EMAIL, and ADMIN_PASSWORD in Vercel Environment Variables (and redeploy) or .env.local before signing in."
+            requiredEnvVar="MONGODB_URI"
+          />
+        )}
 
         {error && (
           <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-500">

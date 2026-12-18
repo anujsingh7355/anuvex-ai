@@ -27,7 +27,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri || uri.includes("<username>") || uri.includes("<password>")) {
     throw new DatabaseConfigurationError(
-      "MONGODB_URI is not configured. Set a valid MongoDB Atlas connection string in .env.local."
+      "MONGODB_URI is not configured. Set a valid MongoDB Atlas connection string in Vercel Project Settings -> Environment Variables (or in .env.local for local dev)."
     );
   }
 

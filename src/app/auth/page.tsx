@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Lock, Mail, User as UserIcon } from "lucide-react";
 import { AssistantOrb } from "@/components/ai/AssistantOrb";
+import { SetupBanner } from "@/components/ui/SetupBanner";
 import { useApp } from "@/components/providers/AppProviders";
 
 export default function AuthPage() {
@@ -19,6 +20,18 @@ export default function AuthPage() {
   >("hinglish");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dbReady, setDbReady] = useState<boolean>(true);
+
+  useEffect(() => {
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((data: { database?: { configured?: boolean } }) => {
+        if (data.database && data.database.configured === false) {
+          setDbReady(false);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -106,6 +119,14 @@ export default function AuthPage() {
             Sign Up
           </button>
         </div>
+
+        {!dbReady && (
+          <SetupBanner
+            title="Database Setup Required"
+            message="Connect a MongoDB Atlas database to enable Sign Up and Log In. Add MONGODB_URI in Vercel Project Settings -> Environment Variables (and redeploy), or in .env.local locally."
+            requiredEnvVar="MONGODB_URI"
+          />
+        )}
 
         {error && (
           <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-600 dark:text-rose-300">
