@@ -36,7 +36,8 @@ export async function middleware(request: NextRequest) {
   response.headers.set("Permissions-Policy", "camera=(self), microphone=(self)");
 
   const isAdminRoute =
-    pathname === "/admin" || pathname.startsWith("/admin/dashboard");
+    pathname === "/admin" ||
+    (pathname.startsWith("/admin/") && pathname !== "/admin/login");
   const isProtectedUserRoute = PROTECTED_USER_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
@@ -83,5 +84,8 @@ export const config = {
     "/settings/:path*",
     "/privacy/:path*",
     "/admin",
+    "/admin/users",
+    "/admin/ai-config",
+    "/admin/audit-logs",
   ],
 };

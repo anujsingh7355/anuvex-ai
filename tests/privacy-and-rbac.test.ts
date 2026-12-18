@@ -167,5 +167,12 @@ describe("Authorization & Privacy Controls", () => {
     const nonAdminRes = await middleware(nonAdminReq);
     expect(nonAdminRes.status).toBe(307);
     expect(nonAdminRes.headers.get("location")).toContain("/admin/login");
+
+    const nonAdminSubReq = new NextRequest("http://localhost:3000/admin/users", {
+      headers: { cookie: `anuvex_session=${userToken}` },
+    });
+    const nonAdminSubRes = await middleware(nonAdminSubReq);
+    expect(nonAdminSubRes.status).toBe(307);
+    expect(nonAdminSubRes.headers.get("location")).toContain("/admin/login");
   });
 });

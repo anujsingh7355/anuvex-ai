@@ -21,7 +21,6 @@ import {
   LogOut,
   Menu,
   X,
-  ShieldAlert,
   Search,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -233,21 +232,6 @@ export function AppShell({
             </Link>
           );
         })}
-
-        {user.role === "admin" && (
-          <Link
-            href="/admin"
-            onClick={() => setMobileOpen(false)}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition mt-2 border ${
-              pathname === "/admin"
-                ? "bg-emerald-600 text-white border-emerald-500"
-                : "border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
-            }`}
-          >
-            <ShieldAlert className="w-4 h-4 shrink-0" />
-            <span>Admin Dashboard</span>
-          </Link>
-        )}
       </nav>
 
       <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">

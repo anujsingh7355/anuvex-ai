@@ -200,8 +200,8 @@ export default function AuthPage() {
         </form>
 
         <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
-          <Link href="/admin/login" className="hover:text-indigo-500">
-            Admin Login →
+          <Link href="/" className="hover:text-indigo-500">
+            ← Back to Home
           </Link>
           <Link href="/help" className="hover:text-indigo-500">
             Need Help?
