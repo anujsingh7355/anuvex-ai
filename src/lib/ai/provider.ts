@@ -89,7 +89,7 @@ export async function resolveAIConfig(): Promise<ResolvedAIConfig> {
     throw new AIConfigurationError(
       provider,
       requiredEnvVar,
-      `AI provider "${provider}" is not configured. Set ${requiredEnvVar} in server environment variables (.env.local) or switch to a configured provider in the Admin Panel.`
+      `AI provider "${provider}" is not configured. Set ${requiredEnvVar} in Vercel Environment Variables (or .env.local locally) or switch to a configured provider in the Admin Panel.`
     );
   }
 

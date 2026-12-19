@@ -39,9 +39,31 @@ export async function ensureInitialAdminFromEnv(): Promise<{
     await existing.save();
   }
 
+  const envProvider = (process.env.AI_PROVIDER?.trim() || "openai") as
+    | "openai"
+    | "gemini"
+    | "anthropic"
+    | "openai_compatible"
+    | "ai_gateway";
+  const envModel =
+    process.env.AI_MODEL?.trim() ||
+    (envProvider === "gemini"
+      ? "gemini-2.5-flash"
+      : envProvider === "anthropic"
+      ? "claude-3-5-sonnet-latest"
+      : "gpt-4o-mini");
+
   await SystemConfig.findOneAndUpdate(
     { key: "global" },
-    { $setOnInsert: { key: "global" } },
+    {
+      $setOnInsert: {
+        key: "global",
+        aiProvider: envProvider,
+        aiModel: envModel,
+        openaiBaseUrl:
+          process.env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1",
+      },
+    },
     { upsert: true }
   );
 
